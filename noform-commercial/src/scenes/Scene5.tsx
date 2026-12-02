@@ -195,7 +195,7 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
             <div style={{ position: "relative", padding: "30px 54px 34px" }}>
               <div style={{ position: "absolute", inset: 0, background: C.lime, borderRadius: 999, transform: `scaleX(${ctaPill})`, transformOrigin: "50% 50%" }} />
               <div style={{ position: "relative", ...display(76, 900, C.ink), letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>
-                <Chars text="DM US A “D”" t={t} t0={FX.cta} stagger={0.022} dur={0.45} trackFrom={0.15} trackTo={-0.022} />
+                <Chars text="DROP A MESSAGE" t={t} t0={FX.cta} stagger={0.022} dur={0.45} trackFrom={0.15} trackTo={-0.022} />
               </div>
             </div>
           </div>

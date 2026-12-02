@@ -22,7 +22,7 @@ npm run render     # → out/NOFORM-STUDIO-BECOME-THE-CHOICE.mp4
 | `src/projects.ts` | **Portfolio slots for Scene 04.** Drop real screenshots into `public/projects/` and set their paths here. |
 | `src/scenes/Scene1-5.tsx` | The five scenes. |
 | `scripts/prepare_assets.py` | Trims and optimises the generated cutouts, measures screen rectangles, and makes the halftone and grain textures. |
-| `scripts/build_audio.py` | Places the VO and synthesises the score and every SFX (original, royalty-free), with side-chain ducking and a master. |
+| `scripts/build_audio.py` | Places the VO, synthesises the score, places the licensed SFX on their visual cues, and handles ducking and mastering. |
 | `scripts/stills.mjs` | Renders QA stills. |
 
 ## Assets
@@ -32,3 +32,5 @@ npm run render     # → out/NOFORM-STUDIO-BECOME-THE-CHOICE.mp4
 * Photographic cutouts (monitor, phone, star, tape, person, storefronts, studio interiors, crowd) were generated for this project with GPT Image 2.6 via Higgsfield. The raw files are in `assets-src/`.
 * Voiceover: ElevenLabs v4 (preset voice "Archie") via Higgsfield. The raw take is in `assets-src/vo-archie.mp3`. To swap the voice, replace `assets-src/vo.wav` (48 kHz mono), re-time `voClips` and `words` in `timeline.json`, then run `npm run audio`.
 * Fonts: Inter Tight and Space Mono (SIL OFL), from Fontsource.
+* Sound effects: Epidemic Sound catalogue via Higgsfield (`assets-src/sfx/`). They were downloaded for this video under that service's licence, so download them again for any other video. The score is original and synthesised in `scripts/build_audio.py`.
+* Scene 04 uses the studio's own screenshots of Noir Hair Studios and YNG ACE Production (`assets-src/projects/`, prepared by `scripts/prepare_projects.py`).

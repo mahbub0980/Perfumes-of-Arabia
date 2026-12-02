@@ -339,8 +339,7 @@ for i, t in enumerate(beats(11.0, 14.75, BEAT / 2)):
     place(M, sub_note(mtof(bass_line[i % 8] - 12), BEAT / 2 - 0.02), t, 0.5)
 for k in ["attention", "trust", "action"]:
     t = TL["beats"][k]
-    place(MT, stab([mtof(n) for n in (57, 60, 64, 69)], 0.6), t, 0.9)
-    place(M, impact(0.9), t, 0.35)
+    place(MT, stab([mtof(n) for n in (57, 60, 64, 69)], 0.6), t, 0.35)
 
 # scene 5a 15.0-16.25: stripped tension (kick + sub) — the "blending" moment
 for t in beats(15.0, 16.25):
@@ -365,7 +364,7 @@ for i, t in enumerate(beats(16.25, 17.7, BEAT / 2)):
 sw_d = fx_t["logoReveal"] - 17.3
 sw = lp(noise(sw_d), np.linspace(800, 9000, int(sw_d * SR))) * np.linspace(0, 1, int(sw_d * SR)) ** 3
 place(MT, sw, 17.3, 0.5)
-place(M, impact(2.5), fx_t["logoReveal"], 0.75)
+place(M, impact(2.5), fx_t["logoReveal"], 0.25)
 place(MT, shimmer([mtof(n) for n in (69, 73, 76, 80, 81, 85, 88)], 2.05), fx_t["logoReveal"], 1.0)
 place(MT, pad([mtof(n) for n in (45, 57, 61, 64, 68)], 2.05, 1800), fx_t["logoReveal"], 0.45)
 # soft pulse under the CTA so the end still breathes
@@ -373,41 +372,99 @@ for t in beats(18.5, 19.75, BEAT):
     place(M, kick(punch=0.6), t, 0.35)
 
 # ------------------------------------------------------------------- SFX
+# Licensed library sound effects (Epidemic Sound via Higgsfield), placed so each
+# sound's transient/peak lands exactly on its visual cue. See assets-src/sfx/.
+SFXDIR = os.path.join(ROOT, "assets-src", "sfx")
+_sfx_cache = {}
+
+
+def sfx(name, a=0.0, b=None, speed=1.0, fade_in=0.004, fade_out=0.03):
+    """Load assets-src/sfx/<name>.wav (48k stereo), trim [a,b], optional speed/pitch change."""
+    if name not in _sfx_cache:
+        w = wave.open(os.path.join(SFXDIR, name + ".wav"))
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
+        _sfx_cache[name] = x.reshape(-1, w.getnchannels()).T
+    x = _sfx_cache[name]
+    x = x[:, int(a * SR) : (int(b * SR) if b else None)].copy()
+    if speed != 1.0:
+        n = int(x.shape[1] / speed)
+        src = np.arange(n) * speed
+        x = np.stack([np.interp(src, np.arange(x.shape[1]), c) for c in x])
+    fi, fo = int(fade_in * SR), int(fade_out * SR)
+    if fi:
+        x[:, :fi] *= np.linspace(0, 1, fi)
+    if fo:
+        x[:, -fo:] *= np.linspace(1, 0, fo)
+    return x
+
+
+def put(buf, x, at, gain=1.0, pan=0.0):
+    i = int(round(at * SR))
+    if i < 0:
+        x = x[:, -i:]
+        i = 0
+    n = min(x.shape[1], buf.shape[1] - i)
+    if n <= 0:
+        return
+    l = np.cos((pan + 1) * np.pi / 4) * np.sqrt(2)
+    r = np.sin((pan + 1) * np.pi / 4) * np.sqrt(2)
+    buf[0, i : i + n] += x[0, :n] * gain * l
+    buf[1, i : i + n] += x[1, :n] * gain * r
+
+
+def db(v):
+    return 10 ** (v / 20)
+
+
+W = TL["words"]
 X = stereo(N)
-place(X, paper(0.55), fx_t["cardIn"], 0.9, pan=0.3)
+# SCENE 1 — paper card lands, five stars pop (rising pitch), deadpan stamp
+put(X, sfx("paperflip", 0.40, 1.06), 0.0, db(-8), pan=0.25)
 for i, t in enumerate(fx_t["starClicks"]):
-    place(X, click(1800 + i * 220, 0.06, 0.7), t, 0.9, pan=-0.4 + i * 0.2)
-place(X, click(900, 0.08, 0.3) + 0, fx_t["greatStamp"], 0.9)
-place(X, paper(0.25, 5000), fx_t["greatStamp"] - 0.05, 0.6)
-place(X, impact(), fx_t["impactS2"], 1.0)
-for i, t in enumerate(fx_t["cardsSpread"]):
-    place(X, paper(0.18, 4500), t, 0.35, pan=(-1) ** i * 0.6)
-    place(X, click(1200, 0.04, 0.2), t, 0.35, pan=(-1) ** i * 0.6)
-place(X, whoosh(0.55), fx_t["wipeToS3"], 0.8)
-place(X, paper(0.6, 3000), fx_t["monitorIn"], 0.6)
-for t in fx_t["typing"]:
-    place(X, key_stroke(), t, 0.8, pan=0.15)
-place(X, click(2600, 0.05, 0.4), fx_t["results"], 0.6)
-place(X, click(2900, 0.05, 0.4), fx_t["results"] + 0.12, 0.5)
-place(X, whoosh(0.4, f_lo=800), fx_t["splitSites"] - 0.15, 0.5)
-place(X, fft_filter(noise(0.3), lo=1500, hi=7000) * env_ad(int(0.3 * SR), 0.25, 0.05) * 0.4, fx_t["strike"], 0.6)
-place(X, click(1500, 0.07, 0.6), fx_t["cursorClick"], 1.0)
-place(X, click(3200, 0.03, 0.3), fx_t["cursorClick"] + 0.06, 0.5)
-place(X, whoosh(0.5, f_lo=200, f_hi=9000), fx_t["pushIn"], 0.9)
-place(X, impact(), fx_t["impactS4"], 0.85)
+    put(X, sfx("pop", 0.0, 0.3, speed=1.0 + i * 0.09), t - 0.05, db(-5), pan=-0.4 + i * 0.2)
+put(X, sfx("mechclick", 0.0, 0.35), fx_t["greatStamp"] - 0.01, db(-3))
+# reverse riser into the hard cut
+put(X, sfx("riser", 3.12, 4.25, fade_in=0.2), fx_t["impactS2"] - 1.0, db(-7))
+# SCENE 2 — cinematic bass impact, stinger on "competitor", ticking-clock tension
+put(X, sfx("impact"), fx_t["impactS2"] - 0.01, db(-3))
+put(X, sfx("stinger", 0.25, 2.3, fade_out=0.6), W["competition"] - 0.38, db(-12))
+tick = sfx("ticking", 0.0, 4.0, speed=2.0, fade_in=0.3, fade_out=0.15)  # 2 ticks/sec = on the beat
+tick *= np.linspace(0.35, 1.0, tick.shape[1])
+put(X, tick, 4.0, db(+6))
+# SCENE 3 — the only transition whoosh, snap, typing, ping, data sweep, scratch, click
+put(X, sfx("whip", 0.0, 0.55), fx_t["wipeToS3"] + 0.06, db(-6))
+put(X, sfx("mechclick", 0.0, 0.35), fx_t["monitorIn"] + 0.32, db(-9))
+put(X, sfx("typing", 0.0, 1.08), fx_t["typing"][0] - 0.02, db(-6), pan=0.15)
+put(X, sfx("ping"), fx_t["results"], db(+2))
+put(X, sfx("datasweep", 0.4, 1.85, fade_in=0.05), fx_t["splitSites"] - 0.06, db(+4))
+put(X, sfx("scratch"), fx_t["strike"] - 0.04, db(-2))
+put(X, sfx("pop", 0.0, 0.3, speed=0.85), W["easier"] - 0.04, db(-9))
+put(X, sfx("mouse", 5.98, 6.3), fx_t["cursorClick"] - 0.03, db(+4))
+put(X, sfx("glitch"), 10.82, db(+2))
+# SCENE 4 — impact, camera shutters for the portfolio, metal stabs on the beats
+put(X, sfx("impact"), fx_t["impactS4"] - 0.01, db(-5))
+put(X, sfx("shutter", 0.33, 0.83), 11.12, db(-3))
+put(X, sfx("shutter", 0.33, 0.83), 12.82, db(-3))
+for c_at in [11.72, 11.9, 13.18, 13.34]:
+    put(X, sfx("pop", 0.0, 0.3, speed=1.15), c_at, db(-11))
 for k in ["attention", "trust", "action"]:
-    place(X, whoosh(0.18, f_lo=2000, f_hi=9000), TL["beats"][k] - 0.16, 0.5)
-place(X, click(1400, 0.07, 0.5), 14.2, 0.7)  # booking button press
-place(X, impact(), fx_t["impactS5"], 0.95)
-place(X, whoosh(0.45, f_lo=200, f_hi=7000), fx_t["limeFlood"] - 0.3, 0.8)
-place(X, impact(1.4), fx_t["limeFlood"], 0.6)
-place(X, whoosh(0.35, rise=False, f_lo=400, f_hi=8000), fx_t["logoCollapse"], 0.6)
-place(X, click(2400, 0.05, 0.5), fx_t["cta"], 0.7)
-place(X, click(3000, 0.04, 0.3), fx_t["cta"] + 0.09, 0.5)
+    put(X, sfx("stab"), TL["beats"][k] - 0.01, db(-8))
+put(X, sfx("subdrop", 0.3, 3.0, fade_out=0.4), TL["beats"]["action"] - 0.43, db(-10))
+put(X, sfx("mouse", 5.98, 6.3), 14.17, db(+4))
+put(X, sfx("downlifter", 0.6, 2.4, fade_out=0.25), 14.45, db(-4))
+# SCENE 5 — braam on STOP, glitch on BLENDING IN, riser → sub drop into lime,
+# stinger on CHOICE, deep logo reveal, ping on the call to action
+put(X, sfx("braam", 0.0, 2.2, fade_out=0.5), W["stop"] - 0.06, db(-6))
+put(X, sfx("glitch"), W["blending"] - 0.12, db(-4))
+put(X, sfx("riser", 3.62, 4.25, fade_in=0.1), fx_t["limeFlood"] - 0.5, db(-8))
+put(X, sfx("subdrop", 0.3, 3.0, fade_out=0.5), fx_t["limeFlood"] - 0.43, db(-7))
+put(X, sfx("stab", speed=0.8), W["choice"] - 0.01, db(-9))
+put(X, sfx("logoreveal", 0.0, 2.6, fade_out=0.6), fx_t["logoReveal"] - 0.32, db(+3))
+put(X, sfx("ping"), fx_t["cta"] + 0.02, db(+1))
 
 # --------------------------------------------------------------- mixing
 MT = convolve(MT, reverb_ir(1.8, 2.6), wet=0.35)
-X = convolve(X, reverb_ir(0.9, 5.0, 8000), wet=0.12)
+X = convolve(X, reverb_ir(0.9, 5.0, 8000), wet=0.05)
 music = M + MT * 0.9
 
 # hard silences for the cuts (tension gaps)
@@ -422,13 +479,14 @@ vo_env = np.abs(VO).max(0)
 k = int(0.05 * SR)
 vo_env = np.convolve(vo_env, np.ones(k) / k, "same")
 vo_env = vo_env / (vo_env.max() + 1e-9)
-duck = 1 - 0.45 * np.clip(vo_env * 3, 0, 1)
+duck = 1 - 0.6 * np.clip(vo_env * 3, 0, 1)
 music *= duck
 
 # end fade
 fade = np.ones(N)
 fs = int(19.4 * SR)
 fade[fs:] = np.linspace(1, 0, N - fs) ** 1.5
+X *= 1 - 0.5 * np.clip(vo_env * 3, 0, 1)  # duck effects under the voice too
 mix = VO * 1.0 + music * 0.24 + X * 0.42
 mix *= fade
 
