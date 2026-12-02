@@ -1,0 +1,25 @@
+{
+  "name": "noform-commercial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOFORM STUDIO — 'Become the Choice' 20s Instagram Reel (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "python3 scripts/build_audio.py",
+    "render": "remotion render NoformCommercial out/NOFORM-STUDIO-BECOME-THE-CHOICE.mp4 --codec=h264 --crf=14 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}
