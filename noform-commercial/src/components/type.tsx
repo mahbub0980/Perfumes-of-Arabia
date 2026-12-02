@@ -93,7 +93,7 @@ export const Chars: React.FC<
   stagger = 0.028,
   mode = "rise",
   trackFrom,
-  trackTo = -0.045,
+  trackTo = -0.022,
   trackDur = 0.9,
   ease = EASE.out,
   style,
@@ -201,5 +201,5 @@ export const display = (size: number, weight = 800, color: string = C.ink): Reac
   fontWeight: weight,
   color,
   lineHeight: 0.92,
-  letterSpacing: "-0.045em",
+  letterSpacing: "-0.022em",
 });

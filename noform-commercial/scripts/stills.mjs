@@ -14,6 +14,6 @@ const composition = await selectComposition({ serveUrl, id: compId, browserExecu
 for (const s of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(parseFloat(s) * composition.fps));
   const output = path.join(outDir, `f${String(frame).padStart(4, "0")}.png`);
-  await renderStill({ serveUrl, composition, frame, output, browserExecutable, scale: 0.5, chromiumOptions: { gl: "swangle" } });
+  await renderStill({ serveUrl, composition, frame, output, browserExecutable, scale: parseFloat(process.env.SCALE || "0.5"), chromiumOptions: { gl: "swangle" } });
   console.log("rendered", s, output);
 }

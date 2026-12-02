@@ -173,7 +173,7 @@ export const Scene3: React.FC<{ t: number }> = ({ t }) => {
             <div style={{ display: "flex", alignItems: "flex-end", gap: 22, marginTop: 14 }}>
               <div style={{ ...display(168, 800) }}>
                 <Strike t={t} t0={FX.strike} thickness={0.09}>
-                  <Chars text="BETTER." t={t} t0={W_.better} t1={phase1Out + 0.12} stagger={0.03} trackFrom={0.2} trackTo={-0.05} />
+                  <Chars text="BETTER." t={t} t0={W_.better} t1={phase1Out + 0.12} stagger={0.03} trackFrom={0.2} trackTo={-0.022} />
                 </Strike>
               </div>
               <div style={{ ...display(44, 500, C.grey), letterSpacing: "-0.02em", paddingBottom: 18 }}>
@@ -191,14 +191,14 @@ export const Scene3: React.FC<{ t: number }> = ({ t }) => {
                 Just
               </Word>
             </div>
-            <div style={{ ...display(172, 900), marginTop: 14 }}>
+            <div style={{ ...display(150, 900), marginTop: 14 }}>
               <Highlight t={t} t0={W_.easier + 0.2} inset={[0.18, 0.0]}>
-                <Chars text="EASIER" t={t} t0={W_.easier} stagger={0.03} trackFrom={0.25} trackTo={-0.055} />
+                <Chars text="EASIER" t={t} t0={W_.easier} stagger={0.03} trackFrom={0.25} trackTo={-0.022} />
               </Highlight>
             </div>
-            <div style={{ ...display(172, 900), marginTop: 6 }}>
+            <div style={{ ...display(150, 900), marginTop: 6 }}>
               <Highlight t={t} t0={W_.choose + 0.05} inset={[0.18, 0.0]}>
-                <Chars text="TO CHOOSE." t={t} t0={W_.toChoose} stagger={0.03} trackFrom={0.25} trackTo={-0.06} />
+                <Chars text="TO CHOOSE." t={t} t0={W_.toChoose} stagger={0.03} trackFrom={0.25} trackTo={-0.022} />
               </Highlight>
             </div>
           </div>

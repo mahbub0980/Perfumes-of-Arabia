@@ -66,7 +66,7 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
                   transform: `translateX(${drift}px) translateY(${(1 - rowsIn) * (i % 2 ? 40 : -40)}px)`,
                   opacity: rowsIn * (isHero ? 0 : 1),
                   ...display(124, 800, i % 4 === 1 ? "#202020" : "#171717"),
-                  letterSpacing: "-0.05em",
+                  letterSpacing: "-0.025em",
                 }}
               >
                 BLENDING IN — BLENDING IN — BLENDING IN — BLENDING IN
@@ -75,8 +75,8 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
           })}
           <Vignette strength={0.9} />
           {/* hero row: the one that refuses to blend */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 40 + HERO_ROW * ROW_H, textAlign: "center", ...display(124, 800, C.white), letterSpacing: "-0.05em" }}>
-            <Chars text="BLENDING IN." t={t} t0={W_.blending} stagger={0.022} dur={0.45} trackFrom={0.25} trackTo={-0.05} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 40 + HERO_ROW * ROW_H, textAlign: "center", ...display(124, 800, C.white), letterSpacing: "-0.025em" }}>
+            <Chars text="BLENDING IN." t={t} t0={W_.blending} stagger={0.022} dur={0.45} trackFrom={0.25} trackTo={-0.022} />
           </div>
           <div
             style={{
@@ -86,7 +86,7 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
               top: 40 + HERO_ROW * ROW_H - 300,
               textAlign: "center",
               ...display(300, 900, C.white),
-              letterSpacing: "-0.07em",
+              letterSpacing: "-0.025em",
               transform: `scale(${lerp(1.9, 1, stop)})`,
               opacity: map(stop, 0, 0.15, 0, 1),
               filter: `blur(${Math.max(0, 1 - stop * 1.3) * 12}px)`,
@@ -98,7 +98,7 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
       )}
 
       {/* ================= LIME: BECOME THE CHOICE ================= */}
-      {t >= FX.limeFlood - 0.24 && (
+      {t >= FX.limeFlood - 0.24 && t < FX.logoReveal + 0.14 && (
         <AbsoluteFill
           style={{
             clipPath: `circle(${r}px at ${cx}px ${cy}px)`,
@@ -116,16 +116,16 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
               <GridPaper color="transparent" line="rgba(10,10,10,0.07)" />
               <Furniture scene="SCN 05 / 05" color={C.ink} />
               <div style={{ position: "absolute", left: 0, right: 0, top: 470, textAlign: "center" }}>
-                <div style={{ ...display(212, 900), letterSpacing: "-0.065em" }}>
-                  <Chars text="BECOME" t={t} t0={W_.become} stagger={0.03} trackFrom={0.3} trackTo={-0.065} />
+                <div style={{ ...display(212, 900), letterSpacing: "-0.025em" }}>
+                  <Chars text="BECOME" t={t} t0={W_.become} stagger={0.03} trackFrom={0.3} trackTo={-0.022} />
                 </div>
                 <div style={{ ...display(78, 500), letterSpacing: "-0.04em", marginTop: 26 }}>
                   <Word t={t} t0={W_.the} mode="blur" dur={0.35}>
                     the
                   </Word>
                 </div>
-                <div style={{ ...display(212, 900), letterSpacing: "-0.065em", marginTop: 14, position: "relative", display: "inline-block" }}>
-                  <Chars text="CHOICE." t={t} t0={W_.choice} stagger={0.03} trackFrom={0.3} trackTo={-0.065} />
+                <div style={{ ...display(212, 900), letterSpacing: "-0.025em", marginTop: 14, position: "relative", display: "inline-block" }}>
+                  <Chars text="CHOICE." t={t} t0={W_.choice} stagger={0.03} trackFrom={0.3} trackTo={-0.022} />
                   {/* hand-drawn selection ellipse */}
                   <svg
                     width={980}
@@ -160,6 +160,10 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
           {/* wordmark — wipe from the lime quarter outward */}
           <div style={{ position: "absolute", left: LOGO_X, top: LOGO_Y, width: LOGO_W, height: LOGO_H }}>
             <Img
+              src={staticFile("brand/logo-quarter-mask.png")}
+              style={{ position: "absolute", inset: 0, width: LOGO_W, height: LOGO_H, opacity: t >= FX.logoReveal + 0.1 ? 1 : 0 }}
+            />
+            <Img
               src={staticFile("brand/logo-white.png")}
               style={{
                 position: "absolute",
@@ -190,8 +194,8 @@ export const Scene5: React.FC<{ t: number }> = ({ t }) => {
           <div style={{ position: "absolute", left: 0, right: 0, top: 1060, display: "flex", justifyContent: "center" }}>
             <div style={{ position: "relative", padding: "30px 54px 34px" }}>
               <div style={{ position: "absolute", inset: 0, background: C.lime, borderRadius: 999, transform: `scaleX(${ctaPill})`, transformOrigin: "50% 50%" }} />
-              <div style={{ position: "relative", ...display(76, 900, C.ink), letterSpacing: "-0.05em", whiteSpace: "nowrap" }}>
-                <Chars text="DM US “WEBSITE”" t={t} t0={FX.cta} stagger={0.022} dur={0.45} trackFrom={0.15} trackTo={-0.05} />
+              <div style={{ position: "relative", ...display(76, 900, C.ink), letterSpacing: "-0.025em", whiteSpace: "nowrap" }}>
+                <Chars text="DM US A “D”" t={t} t0={FX.cta} stagger={0.022} dur={0.45} trackFrom={0.15} trackTo={-0.022} />
               </div>
             </div>
           </div>

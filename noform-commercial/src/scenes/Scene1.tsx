@@ -92,7 +92,7 @@ export const Scene1: React.FC<{ t: number }> = ({ t }) => {
               borderRadius: 999,
               padding: "16px 40px 22px",
               ...display(84, 800, C.white),
-              letterSpacing: "-0.05em",
+              letterSpacing: "-0.025em",
               boxShadow: "0 20px 30px rgba(0,0,0,0.25)",
             }}
           >
@@ -114,11 +114,11 @@ export const Scene1: React.FC<{ t: number }> = ({ t }) => {
           </div>
           <div style={{ ...display(196, 800), marginTop: 18 }}>
             <Highlight t={t} t0={W_.fiveStar + 0.22} inset={[0.2, 0.02]}>
-              <Chars text="five-star" t={t} t0={W_.fiveStar} stagger={0.03} trackFrom={0.12} trackTo={-0.055} />
+              <Chars text="five-star" t={t} t0={W_.fiveStar} stagger={0.03} trackFrom={0.12} trackTo={-0.022} />
             </Highlight>
           </div>
           <div style={{ ...display(196, 800), marginTop: 4 }}>
-            <Chars text="reviews." t={t} t0={W_.reviews} stagger={0.03} trackFrom={0.12} trackTo={-0.055} />
+            <Chars text="reviews." t={t} t0={W_.reviews} stagger={0.03} trackFrom={0.12} trackTo={-0.022} />
           </div>
         </div>
         <Mono

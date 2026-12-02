@@ -108,7 +108,7 @@ export const Scene2: React.FC<{ t: number }> = ({ t }) => {
               textShadow: dim > 0 ? `0 0 ${40 * dim}px rgba(214,248,2,0.18)` : undefined,
             }}
           >
-            <Chars text="competition." t={t} t0={W_.competition} stagger={0.028} trackFrom={0.35} trackTo={-0.05} trackDur={1.1} />
+            <Chars text="competitor." t={t} t0={W_.competition} stagger={0.028} trackFrom={0.35} trackTo={-0.022} trackDur={1.1} />
           </div>
         </div>
         <Mono

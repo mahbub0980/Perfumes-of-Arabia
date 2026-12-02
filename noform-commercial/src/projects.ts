@@ -1,37 +1,44 @@
+import META from "./projects.json";
+
 /**
- * Portfolio projects shown in Scene 04.
- *
- * To feature real NOFORM STUDIO work (e.g. Noir Hair Studios, YNG ACE Production),
- * drop full-page screenshots into public/projects/ and set the paths below:
- *   desktop: a 1280px-wide full-page PNG/JPG of the desktop site
- *   mobile:  a 390px-wide (or any 9:19-ish) full-page PNG/JPG of the mobile site
- * and set `name` / `type`. When a path is null the built-in concept layout is used.
- * The built-in layouts carry NO client names, metrics or testimonials.
+ * Real NOFORM STUDIO projects shown in Scene 04 (screenshots supplied by the studio).
+ * Sources live in assets-src/projects/; run `python3 scripts/prepare_projects.py`
+ * after replacing them. `sections` are stacked vertically and scrolled; `chips` are
+ * real UI fragments (buttons) cropped from the screenshots that float above the browser.
  */
+export interface Chip {
+  key: keyof typeof META;
+  width: number;
+  x: number;
+  y: number;
+  at: number;
+}
 export interface Project {
-  id: "hair" | "production";
   name: string;
   type: string;
-  url: string;
-  desktop: string | null;
-  mobile: string | null;
+  sections: (keyof typeof META)[];
+  chips: Chip[];
 }
 
 export const PROJECTS: Project[] = [
   {
-    id: "hair",
-    name: "Hair studio",
+    name: "Noir Hair Studios",
     type: "Booking website",
-    url: "hairstudio.example",
-    desktop: null,
-    mobile: null,
+    sections: ["noir-hero"],
+    chips: [
+      { key: "noir-book", width: 430, x: 540, y: 1150, at: 11.72 },
+      { key: "noir-call", width: 360, x: 96, y: 1250, at: 11.9 },
+    ],
   },
   {
-    id: "production",
-    name: "Music production",
-    type: "Portfolio + sessions",
-    url: "production.example",
-    desktop: null,
-    mobile: null,
+    name: "YNG ACE Production",
+    type: "Production portfolio",
+    sections: ["yng-hero", "yng-gallery", "yng-energy"],
+    chips: [
+      { key: "yng-create", width: 400, x: 560, y: 1160, at: 13.18 },
+      { key: "yng-explore", width: 470, x: 96, y: 1265, at: 13.34 },
+    ],
   },
 ];
+
+export { META as PROJECT_META };

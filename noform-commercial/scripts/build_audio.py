@@ -260,9 +260,15 @@ def process_vo(x):
 
 vo_raw = process_vo(read_wav(os.path.join(ROOT, "assets-src", "vo.wav")))
 VO = stereo(N)
+_vo_cache = {}
 for c in TL["voClips"]:
     a, b = c["src"]
-    seg = vo_raw[int(a * SR) : int(b * SR)].copy()
+    src = vo_raw
+    if "file" in c:  # a re-recorded line from a separate take
+        if c["file"] not in _vo_cache:
+            _vo_cache[c["file"]] = process_vo(read_wav(os.path.join(ROOT, "assets-src", c["file"])))
+        src = _vo_cache[c["file"]]
+    seg = src[int(a * SR) : int(b * SR)].copy()
     f = int(0.012 * SR)
     seg[:f] *= np.linspace(0, 1, f)
     seg[-f:] *= np.linspace(1, 0, f)

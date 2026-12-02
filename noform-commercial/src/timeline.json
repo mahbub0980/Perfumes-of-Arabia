@@ -4,20 +4,92 @@
   "duration": 20,
   "bpm": 120,
   "scenes": {
-    "s1": [0, 3],
-    "s2": [3, 6],
-    "s3": [6, 11],
-    "s4": [11, 15],
-    "s5": [15, 20]
+    "s1": [
+      0,
+      3
+    ],
+    "s2": [
+      3,
+      6
+    ],
+    "s3": [
+      6,
+      11
+    ],
+    "s4": [
+      11,
+      15
+    ],
+    "s5": [
+      15,
+      20
+    ]
   },
   "voClips": [
-    { "id": "A", "src": [0.0, 2.6], "at": 0.2, "text": "You've got five-star reviews. Great." },
-    { "id": "C", "src": [2.75, 4.35], "at": 3.1, "text": "So does your competition." },
-    { "id": "D", "src": [4.5, 7.15], "at": 6.1, "text": "Your competitor doesn't have to be better than you." },
-    { "id": "E", "src": [7.25, 8.9], "at": 9.1, "text": "Just easier to choose." },
-    { "id": "F", "src": [9.25, 13.3], "at": 11.06, "text": "We build websites that turn first impressions into paying customers." },
-    { "id": "G", "src": [13.5, 16.2], "at": 14.99, "text": "Stop blending in. Become the choice." },
-    { "id": "I", "src": [16.4, 17.79], "at": 17.75, "text": "Noform Studio." }
+    {
+      "id": "A",
+      "src": [
+        0.0,
+        2.6
+      ],
+      "at": 0.2,
+      "text": "You've got five-star reviews. Great."
+    },
+    {
+      "id": "C",
+      "src": [
+        2.6,
+        4.0
+      ],
+      "at": 3.1,
+      "text": "So does your competitor.",
+      "file": "vo-competitor-a.wav"
+    },
+    {
+      "id": "D",
+      "src": [
+        4.5,
+        7.15
+      ],
+      "at": 6.1,
+      "text": "Your competitor doesn't have to be better than you."
+    },
+    {
+      "id": "E",
+      "src": [
+        7.25,
+        8.9
+      ],
+      "at": 9.1,
+      "text": "Just easier to choose."
+    },
+    {
+      "id": "F",
+      "src": [
+        9.25,
+        13.3
+      ],
+      "at": 11.06,
+      "text": "We build websites that turn first impressions into paying customers."
+    },
+    {
+      "id": "G",
+      "src": [
+        13.5,
+        16.2
+      ],
+      "at": 14.99,
+      "text": "Stop blending in. Become the choice."
+    },
+    {
+      "id": "I",
+      "src": [
+        16.4,
+        17.79
+      ],
+      "at": 17.75,
+      "text": "Noform Studio."
+    }
   ],
   "words": {
     "youve": 0.26,
@@ -25,10 +97,10 @@
     "fiveStar": 0.62,
     "reviews": 1.08,
     "great": 2.17,
-    "so": 3.23,
+    "so": 3.21,
     "does": 3.45,
-    "your": 3.57,
-    "competition": 3.72,
+    "your": 3.59,
+    "competition": 3.73,
     "yourCompetitor": 6.22,
     "competitor": 6.33,
     "doesnt": 7.01,
@@ -63,14 +135,44 @@
     "action": 14.0
   },
   "fx": {
-    "starClicks": [0.62, 0.72, 0.82, 0.92, 1.02],
+    "starClicks": [
+      0.62,
+      0.72,
+      0.82,
+      0.92,
+      1.02
+    ],
     "cardIn": 0.02,
     "greatStamp": 2.17,
     "impactS2": 3.0,
-    "cardsSpread": [3.08, 3.14, 3.2, 3.26, 3.32, 3.38, 3.44, 3.5],
+    "cardsSpread": [
+      3.08,
+      3.14,
+      3.2,
+      3.26,
+      3.32,
+      3.38,
+      3.44,
+      3.5
+    ],
     "wipeToS3": 5.7,
     "monitorIn": 6.0,
-    "typing": [6.42, 6.5, 6.57, 6.66, 6.73, 6.8, 6.9, 6.98, 7.05, 7.12, 7.2, 7.27, 7.36, 7.43],
+    "typing": [
+      6.42,
+      6.5,
+      6.57,
+      6.66,
+      6.73,
+      6.8,
+      6.9,
+      6.98,
+      7.05,
+      7.12,
+      7.2,
+      7.27,
+      7.36,
+      7.43
+    ],
     "results": 7.55,
     "splitSites": 8.2,
     "strike": 8.12,
