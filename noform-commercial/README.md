@@ -30,7 +30,7 @@ npm run render     # → out/NOFORM-STUDIO-BECOME-THE-CHOICE.mp4
 * Logo: the official artwork (`public/brand/logo-original.png`). White and black variants keep its original proportions.
 * Lime: `#D6F802`, sampled from the logo.
 * Photographic cutouts (monitor, phone, star, tape, person, storefronts, studio interiors, crowd) were generated for this project with GPT Image 2.6 via Higgsfield. The raw files are in `assets-src/`.
-* Voiceover: ElevenLabs v4 (preset voice "Archie") via Higgsfield. The raw take is in `assets-src/vo-archie.mp3`. To swap the voice, replace `assets-src/vo.wav` (48 kHz mono), re-time `voClips` and `words` in `timeline.json`, then run `npm run audio`.
+* Voiceover: ElevenLabs v4 (preset voice "Callum", chosen by the studio) via Higgsfield. The take is `assets-src/vo-auditions/1-callum.mp3` (48 kHz copy: `assets-src/vo-callum.wav`). To swap the voice, replace `assets-src/vo.wav` (48 kHz mono), re-time `voClips` and `words` in `timeline.json`, then run `npm run audio`.
 * Fonts: Inter Tight and Space Mono (SIL OFL), from Fontsource.
 * Sound effects: Epidemic Sound catalogue via Higgsfield (`assets-src/sfx/`). They were downloaded for this video under that service's licence, so download them again for any other video. The score is original and synthesised in `scripts/build_audio.py`.
 * Scene 04 uses the studio's own screenshots of Noir Hair Studios and YNG ACE Production (`assets-src/projects/`, prepared by `scripts/prepare_projects.py`).

@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for timing (seconds). Used by scripts/build_audio.py and the Remotion composition. VO clip 'src' ranges are seconds inside assets-src/vo.wav; 'at' is where the clip starts in the final film. Word times are derived from energy analysis of the take.",
+  "_comment": "Single source of truth for timing (seconds). Used by scripts/build_audio.py and the Remotion composition. VO clips take 'src' seconds from assets-src/<file> (Callum take) and start at 'at' in the film. Word times derived from energy analysis of the take.",
   "fps": 60,
   "duration": 20,
   "bpm": 120,
@@ -28,106 +28,112 @@
   "voClips": [
     {
       "id": "A",
+      "file": "vo-callum.wav",
       "src": [
         0.0,
-        2.6
+        2.75
       ],
       "at": 0.2,
       "text": "You've got five-star reviews. Great."
     },
     {
       "id": "C",
+      "file": "vo-callum.wav",
       "src": [
-        2.6,
-        4.0
+        2.85,
+        4.4
       ],
-      "at": 3.1,
-      "text": "So does your competitor.",
-      "file": "vo-competitor-a.wav"
+      "at": 3.08,
+      "text": "So does your competitor."
     },
     {
       "id": "D",
+      "file": "vo-callum.wav",
       "src": [
-        4.5,
-        7.15
+        4.7,
+        7.35
       ],
-      "at": 6.1,
+      "at": 6.18,
       "text": "Your competitor doesn't have to be better than you."
     },
     {
       "id": "E",
+      "file": "vo-callum.wav",
       "src": [
-        7.25,
-        8.9
+        7.5,
+        9.3
       ],
       "at": 9.1,
       "text": "Just easier to choose."
     },
     {
       "id": "F",
+      "file": "vo-callum.wav",
       "src": [
-        9.25,
-        13.3
+        9.6,
+        13.95
       ],
-      "at": 11.06,
+      "at": 10.75,
       "text": "We build websites that turn first impressions into paying customers."
     },
     {
       "id": "G",
+      "file": "vo-callum.wav",
       "src": [
-        13.5,
-        16.2
+        14.3,
+        17.2
       ],
-      "at": 14.99,
+      "at": 15.01,
       "text": "Stop blending in. Become the choice."
     },
     {
       "id": "I",
+      "file": "vo-callum.wav",
       "src": [
-        16.4,
-        17.79
+        17.4,
+        18.83
       ],
-      "at": 17.75,
+      "at": 17.77,
       "text": "Noform Studio."
     }
   ],
   "words": {
     "youve": 0.26,
-    "got": 0.42,
-    "fiveStar": 0.62,
-    "reviews": 1.08,
-    "great": 2.17,
+    "got": 0.45,
+    "fiveStar": 0.6,
+    "reviews": 1.17,
+    "great": 2.29,
     "so": 3.21,
-    "does": 3.45,
-    "your": 3.59,
+    "does": 3.31,
+    "your": 3.57,
     "competition": 3.73,
-    "yourCompetitor": 6.22,
-    "competitor": 6.33,
-    "doesnt": 7.01,
-    "haveToBe": 7.16,
+    "yourCompetitor": 6.3,
+    "competitor": 6.43,
+    "doesnt": 7.06,
+    "haveToBe": 7.21,
     "better": 7.67,
-    "thanYou": 7.92,
-    "just": 9.25,
+    "thanYou": 8.0,
+    "just": 9.23,
     "easier": 9.61,
-    "toChoose": 10.06,
-    "choose": 10.17,
-    "we": 11.2,
-    "build": 11.38,
-    "websites": 11.66,
-    "turn": 12.28,
-    "first": 12.65,
+    "toChoose": 10.02,
+    "choose": 10.22,
+    "we": 10.92,
+    "build": 11.12,
+    "websites": 11.37,
+    "turn": 12.2,
+    "first": 12.6,
     "impressions": 13.01,
-    "into": 13.71,
-    "paying": 13.96,
-    "customers": 14.44,
+    "into": 13.61,
+    "paying": 13.95,
+    "customers": 14.37,
     "stop": 15.1,
-    "blending": 15.42,
-    "in": 15.79,
-    "become": 16.4,
+    "blending": 15.48,
+    "in": 15.86,
+    "become": 16.51,
     "the": 16.99,
-    "choice": 17.08,
+    "choice": 17.16,
     "noform": 17.89,
-    "studio": 18.47
+    "studio": 18.43
   },
   "beats": {
     "attention": 12.0,
@@ -143,7 +149,7 @@
       1.02
     ],
     "cardIn": 0.02,
-    "greatStamp": 2.17,
+    "greatStamp": 2.29,
     "impactS2": 3.0,
     "cardsSpread": [
       3.08,
